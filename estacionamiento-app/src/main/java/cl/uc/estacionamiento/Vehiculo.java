@@ -1,10 +1,10 @@
 package cl.uc.estacionamiento;
 
-public class Auto {
+public class Vehiculo {
     private String patente;
     private TipoVehiculo tipo;
 
-    public Auto(String patente, TipoVehiculo tipo) {
+    public Vehiculo(String patente, TipoVehiculo tipo) {
         this.patente = patente;
         this.tipo = tipo;
     }

@@ -1,4 +1,8 @@
-cl/uc/estacionamiento/App.class
 cl/uc/estacionamiento/Ticket.class
 cl/uc/estacionamiento/Estacionamiento.class
-cl/uc/estacionamiento/Auto.class
+cl/uc/estacionamiento/TipoVehiculo.class
+cl/uc/estacionamiento/CalcularTarifas.class
+cl/uc/estacionamiento/CalcularTarifas$1.class
+cl/uc/estacionamiento/Vehiculo.class
+cl/uc/estacionamiento/EstadoTicket.class
+cl/uc/estacionamiento/Main.class

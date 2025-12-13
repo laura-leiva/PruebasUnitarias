@@ -1,8 +1,8 @@
 package cl.uc.estacionamiento;
 
+import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.LocalDateTime;
-import java.time.DayOfWeek;
 
 public class CalcularTarifas {
 
@@ -12,7 +12,11 @@ public class CalcularTarifas {
 
     public static final int TOPE_DIARIO = 15000;
 
-    public int calcularMonto(String tipo, LocalDateTime entrada, LocalDateTime salida) {
+    public static int calcularMonto(
+            TipoVehiculo tipo,
+            LocalDateTime entrada,
+            LocalDateTime salida
+    ) {
 
         long minutos = Duration.between(entrada, salida).toMinutes();
 
@@ -22,29 +26,30 @@ public class CalcularTarifas {
 
         long bloques = (long) Math.ceil(minutos / 30.0);
 
-        int tarifa;
+        int tarifaPorBloque;
         switch (tipo) {
-            case "AUTO":
-                tarifa = TARIFA_AUTO;
+            case AUTO:
+                tarifaPorBloque = TARIFA_AUTO;
                 break;
-            case "MOTO":
-                tarifa = TARIFA_MOTO;
+            case MOTO:
+                tarifaPorBloque = TARIFA_MOTO;
                 break;
-            case "CAMIONETA":
-                tarifa = TARIFA_CAMIONETA;
+            case CAMIONETA:
+                tarifaPorBloque = TARIFA_CAMIONETA;
                 break;
             default:
-                throw new IllegalArgumentException("Tipo no válido: " + tipo);
+                throw new IllegalArgumentException("Tipo de vehículo no válido");
         }
 
-        int monto = (int) (bloques * tarifa);
+        int monto = (int) (bloques * tarifaPorBloque);
 
         if (monto > TOPE_DIARIO) {
             monto = TOPE_DIARIO;
         }
 
         DayOfWeek dia = entrada.getDayOfWeek();
-        boolean finDeSemana = (dia == DayOfWeek.SATURDAY || dia == DayOfWeek.SUNDAY);
+        boolean finDeSemana =
+                dia == DayOfWeek.SATURDAY || dia == DayOfWeek.SUNDAY;
 
         if (finDeSemana) {
             monto = (int) Math.floor(monto * 0.9);
