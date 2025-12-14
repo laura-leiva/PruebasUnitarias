@@ -97,7 +97,9 @@ Toda la lógica está respaldada por pruebas unitarias en JUnit5.
 * Sistema operativo compatible con Java.
 
 ### Clonar el repositorio
+```
 https://github.com/laura-leiva/PruebasUnitarias.git
+```
 ### Navegar a la carpeta de la aplicación
 ```
 cd estacionemineto-app
