@@ -1,5 +1,5 @@
-# Estacionmaiento
-Proyecto desarrollado en **Java** utilizando **JUnit 5** y la metodología **TDD (Test Driven Development)** para calcular y gestionar el cobro de un estacionamiento.
+# Estacionamiento
+Proyecto desarrollado en Java utilizando JUnit 5 y la metodología TDD para calcular y gestionar el cobro de un estacionamiento.
 
 ---
 
