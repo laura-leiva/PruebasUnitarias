@@ -88,7 +88,7 @@ Toda la lógica está respaldada por pruebas unitarias en JUnit5.
 ```
 
 ---
-##Instrucciones de Compilación
+## Instrucciones de Compilación
 
 ### Requisitos Previos
 
