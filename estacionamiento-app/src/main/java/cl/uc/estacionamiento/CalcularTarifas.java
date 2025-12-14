@@ -17,6 +17,9 @@ public class CalcularTarifas {
             LocalDateTime entrada,
             LocalDateTime salida
     ) {
+        if (tipo == null) {
+            throw new IllegalArgumentException("Tipo de vehículo no puede ser null");
+        }
 
         long minutos = Duration.between(entrada, salida).toMinutes();
 
